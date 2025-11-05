@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minesweeper Pro - With Powerups</title>
+    <link rel="stylesheet" href="minesweeper.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-content">
+                <h1><i class="fas fa-bomb"></i> Minesweeper Pro</h1>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-bomb"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="minesCount">10</div>
+                            <div class="stat-label">Mines</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="timer">000</div>
+                            <div class="stat-label">Time</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="score">0</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="easy">
+                    <i class="fas fa-smile"></i>
+                    <span>Easy</span>
+                    <small>9x9, 10 mines</small>
+                </button>
+                <button class="difficulty-btn" data-difficulty="medium">
+                    <i class="fas fa-meh"></i>
+                    <span>Medium</span>
+                    <small>16x16, 40 mines</small>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard">
+                    <i class="fas fa-frown"></i>
+                    <span>Hard</span>
+                    <small>30x16, 99 mines</small>
+                </button>
+                <button class="difficulty-btn" data-difficulty="custom">
+                    <i class="fas fa-cog"></i>
+                    <span>Custom</span>
+                    <small>Your rules</small>
+                </button>
+            </div>
+            
+            <div class="game-actions">
+                <button class="action-btn" id="newGameBtn">
+                    <i class="fas fa-play"></i> New Game
+                </button>
+                <button class="action-btn" id="pauseBtn">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button class="action-btn" id="hintsBtn">
+                    <i class="fas fa-lightbulb"></i> Hints
+                </button>
+            </div>
+        </div>
+
+        <!-- Powerups Panel -->
+        <div class="powerups-panel">
+            <h3><i class="fas fa-magic"></i> Powerups</h3>
+            <div class="powerups-grid">
+                <div class="powerup-item" data-powerup="scanner">
+                    <div class="powerup-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="powerup-info">
+                        <div class="powerup-name">Scanner</div>
+                        <div class="powerup-count" id="scannerCount">3</div>
+                    </div>
+                    <div class="powerup-description">Reveals a 3x3 area safely</div>
+                </div>
+                
+                <div class="powerup-item" data-powerup="detector">
+                    <div class="powerup-icon">
+                        <i class="fas fa-radar"></i>
+                    </div>
+                    <div class="powerup-info">
+                        <div class="powerup-name">Mine Detector</div>
+                        <div class="powerup-count" id="detectorCount">2</div>
+                    </div>
+                    <div class="powerup-description">Highlights all mines for 3 seconds</div>
+                </div>
+                
+                <div class="powerup-item" data-powerup="shield">
+                    <div class="powerup-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="powerup-info">
+                        <div class="powerup-name">Shield</div>
+                        <div class="powerup-count" id="shieldCount">1</div>
+                    </div>
+                    <div class="powerup-description">Protects from one mine explosion</div>
+                </div>
+                
+                <div class="powerup-item" data-powerup="freezer">
+                    <div class="powerup-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <div class="powerup-info">
+                        <div class="powerup-name">Time Freezer</div>
+                        <div class="powerup-count" id="freezerCount">2</div>
+                    </div>
+                    <div class="powerup-description">Freezes timer for 10 seconds</div>
+                </div>
+                
+                <div class="powerup-item" data-powerup="revealer">
+                    <div class="powerup-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="powerup-info">
+                        <div class="powerup-name">Safe Revealer</div>
+                        <div class="powerup-count" id="revealerCount">1</div>
+                    </div>
+                    <div class="powerup-description">Reveals 5 random safe cells</div>
+                </div>
+                
+                <div class="powerup-item" data-powerup="multiplier">
+                    <div class="powerup-icon">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="powerup-info">
+                        <div class="powerup-name">Score Multiplier</div>
+                        <div class="powerup-count" id="multiplierCount">1</div>
+                    </div>
+                    <div class="powerup-description">2x score for 30 seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Board Container -->
+        <div class="game-board-container">
+            <div class="board-wrapper">
+                <div id="gameBoard" class="game-board"></div>
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="overlay-content">
+                        <div class="overlay-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="overlay-message" id="overlayMessage">You Win!</div>
+                        <div class="overlay-stats" id="overlayStats"></div>
+                        <button class="overlay-btn" onclick="game.newGame()">
+                            <i class="fas fa-redo"></i> Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Game Modal -->
+        <div id="customModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Custom Game Settings</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="customWidth">Width (9-30):</label>
+                        <input type="number" id="customWidth" min="9" max="30" value="16">
+                    </div>
+                    <div class="form-group">
+                        <label for="customHeight">Height (9-24):</label>
+                        <input type="number" id="customHeight" min="9" max="24" value="16">
+                    </div>
+                    <div class="form-group">
+                        <label for="customMines">Mines (10-668):</label>
+                        <input type="number" id="customMines" min="10" max="668" value="50">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn-primary" onclick="startCustomGame()">Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Panel -->
+        <div class="achievements-panel" id="achievementsPanel">
+            <h3><i class="fas fa-medal"></i> Achievements</h3>
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Achievements will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard-panel">
+            <h3><i class="fas fa-crown"></i> Best Times</h3>
+            <div class="leaderboard-tabs">
+                <button class="leaderboard-tab active" data-difficulty="easy">Easy</button>
+                <button class="leaderboard-tab" data-difficulty="medium">Medium</button>
+                <button class="leaderboard-tab" data-difficulty="hard">Hard</button>
+            </div>
+            <div class="leaderboard-content" id="leaderboardContent">
+                <!-- Leaderboard will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="soundToggle">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- Particle Effects Container -->
+    <div id="particleContainer"></div>
+
+    <script src="minesweeper.js"></script>
+</body>
+</html>
